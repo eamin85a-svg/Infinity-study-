@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Infinity Aura — Pro Student OS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: { 
+                        charcoal: { 50: '#f8f9fa', 100: '#e1e3e5', 800: '#16161a', 900: '#0b0b0d' },
+                        brand: { indigo: '#4f46e5', purple: '#7c3aed', royal: '#3b82f6' }
+                    },
+                    animation: { 'fade-in': 'fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1)' },
+                    keyframes: { fadeIn: { '0%': { opacity: 0, transform: 'translateY(12px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } } }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #7c3aed; border-radius: 10px; }
+        .glass { background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .dark .glass { background: rgba(11, 11, 13, 0.7); border: 1px solid rgba(255, 255, 255, 0.07); }
+        .smooth-transition { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        
+        /* Difficulty Color Indicators */
+        .diff-hard { background-color: #ef4444; }
+        .diff-normal { background-color: #eab308; }
+        .diff-easy { background-color: #22c55e; }
+        
+        .task-card-hard { border-left: 5px solid #ef4444; }
+        .task-card-normal { border-left: 5px solid #eab308; }
+        .task-card-easy { border-left: 5px solid #22c55e; }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-charcoal-900 text-slate-800 dark:text-slate-100 min-h-screen overflow-x-hidden antialiased flex flex-col pb-20 md:pb-0">
+
+    <div id="appContainer" class="hidden flex-1 flex flex-col md:flex-row min-h-screen relative">
+        
+        <div id="drawerOverlay" onclick="toggleDrawer()" class="fixed inset-0 z-40 bg-black/60 hidden backdrop-blur-sm smooth-transition"></div>
+        <aside id="sideDrawer" class="fixed inset-y-0 left-0 z-50 w-80 transform -translate-x-full smooth-transition bg-white dark:bg-charcoal-800 border-r border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col">
+            <div class="p-6 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-indigo via-brand-purple to-brand-royal flex items-center justify-center shadow-md">
+                        <span class="text-white font-extrabold text-lg">∞</span>
+                    </div>
+                    <span class="font-bold text-lg bg-clip-text text-transparent bg-gradient-to-r from-brand-indigo to-brand-purple">Menu Options</span>
+                </div>
+                <button onclick="toggleDrawer()" class="text-slate-400 hover:text-red-500 p-2"><i class="bi bi-x-lg text-lg"></i></button>
+            </div>
+            <nav class="p-4 space-y-2 flex-1 overflow-y-auto">
+                <button onclick="switchView('routine')" class="w-full flex items-center space-x-3 px-4 py-3.5 rounded-2xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50 smooth-transition">
+                    <i class="bi bi-calendar3 text-lg text-brand-purple"></i><span>রুটিন প্ল্যানার</span>
+                </button>
+                <button onclick="switchView('tips')" class="w-full flex items-center space-x-3 px-4 py-3.5 rounded-2xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50 smooth-transition">
+                    <i class="bi bi-lightbulb-fill text-lg text-yellow-500"></i><span>১৫টি সায়েন্টিফিক স্টাডি হ্যাকস</span>
+                </button>
+            </nav>
+            <div class="p-6 border-t border-slate-200 dark:border-slate-700 text-center">
+                <p class="text-xs text-slate-500 font-medium">OS Platform Built by</p>
+                <p class="text-xs text-brand-purple font-bold">Eamin Arafat</p>
+            </div>
+        </aside>
+
+        <div class="flex-1 flex flex-col min-h-screen w-full">
+            
+            <header class="h-20 border-b border-slate-200 dark:border-slate-800/80 bg-white/70 dark:bg-charcoal-900/70 glass sticky top-0 z-30 flex items-center justify-between px-6">
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleDrawer()" class="p-2 rounded-xl bg-slate-100 dark:bg-charcoal-800 text-slate-600 dark:text-slate-300 hover:scale-105 smooth-transition">
+                        <i class="bi bi-list text-2xl"></i>
+                    </button>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-indigo via-brand-purple to-brand-royal flex items-center justify-center shadow-lg shadow-purple-950/20">
+                            <span class="text-white font-black text-xl">∞</span>
+                        </div>
+                        <h2 id="headerTitle" class="text-xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-700 dark:from-white dark:to-slate-300">Infinity Aura</h2>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <button onclick="toggleTheme()" class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-charcoal-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:scale-105 smooth-transition">
+                        <i id="themeIcon" class="bi bi-moon-stars-fill text-lg"></i>
+                    </button>
+                    <div onclick="switchView('profile')" class="cursor-pointer w-11 h-11 rounded-xl overflow-hidden border-2 border-brand-purple/50 p-0.5 hover:scale-105 smooth-transition">
+                        <img id="headerAvatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80" class="w-full h-full object-cover rounded-lg" alt="Profile">
+                    </div>
+                </div>
+            </header>
+
+            <main class="p-4 md:p-8 flex-1 overflow-y-auto max-w-7xl mx-full w-full self-center">
+                
+                <div id="view-dashboard" class="space-y-6 animate-fade-in">
+                    <div class="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-charcoal-800 via-brand-purple/20 to-charcoal-900 p-6 md:p-10 border border-slate-200 dark:border-slate-800 shadow-xl">
+                        <div class="absolute top-0 right-0 w-80 h-80 bg-brand-purple/10 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2"></div>
+                        <h1 class="text-3xl md:text-4xl font-black tracking-tight mb-2">হ্যালো, <span id="dashName" class="text-transparent bg-clip-text bg-gradient-to-r from-brand-indigo to-brand-purple">স্টুডেন্ট</span> 👋</h1>
+                        <p class="text-slate-500 dark:text-slate-400 max-w-md mb-8 text-sm">আপনার মেধা ও লক্ষ্যের স্থায়ী ট্র্যাকপ্যাড। রিয়েল-টাইম লাইভ এক্সাম ট্র্যাকার আপনাকে রাখবে প্রোডাক্টিভ।</p>
+                        
+                        <div class="bg-slate-100/50 dark:bg-black/40 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 inline-block w-full md:w-auto">
+                            <div class="flex justify-between items-center mb-3 px-1">
+                                <p class="text-xs text-slate-400 font-bold uppercase tracking-wider"><i class="bi bi-hourglass-split mr-1.5 text-brand-purple"></i>পরীক্ষার বাকি সময়</p>
+                                <button onclick="openExamModal()" class="w-8 h-8 rounded-xl bg-white dark:bg-charcoal-800 border border-slate-200 dark:border-slate-700 hover:text-brand-purple flex items-center justify-center shadow-sm smooth-transition"><i class="bi bi-pencil-fill text-xs"></i></button>
+                            </div>
+                            <div class="grid grid-cols-4 gap-3 text-center">
+                                <div class="bg-white dark:bg-charcoal-800 rounded-2xl p-3 min-w-[65px] border border-slate-200 dark:border-slate-700/50"><h2 id="cdDays" class="text-2xl md:text-3xl font-black text-slate-800 dark:text-white">00</h2><span class="text-[10px] text-slate-400 block mt-0.5">দিন</span></div>
+                                <div class="bg-white dark:bg-charcoal-800 rounded-2xl p-3 min-w-[65px] border border-slate-200 dark:border-slate-700/50"><h2 id="cdHours" class="text-2xl md:text-3xl font-black text-slate-800 dark:text-white">00</h2><span class="text-[10px] text-slate-400 block mt-0.5">ঘণ্টা</span></div>
+                                <div class="bg-white dark:bg-charcoal-800 rounded-2xl p-3 min-w-[65px] border border-slate-200 dark:border-slate-700/50"><h2 id="cdMins" class="text-2xl md:text-3xl font-black text-slate-800 dark:text-white">00</h2><span class="text-[10px] text-slate-400 block mt-0.5">মিনিট</span></div>
+                                <div class="bg-white dark:bg-charcoal-800 rounded-2xl p-3 min-w-[65px] border border-slate-200 dark:border-slate-700/50"><h2 id="cdSecs" class="text-2xl md:text-3xl font-black text-brand-purple">00</h2><span class="text-[10px] text-slate-400 block mt-0.5">সেকেন্ড</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-charcoal-800 border border-slate-200 dark:border-slate-700 rounded-[2rem] p-6 flex items-center justify-between shadow-sm">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-14 h-14 rounded-2xl bg-brand-purple/10 text-brand-purple flex items-center justify-center text-2xl"><i class="bi bi-stopwatch-fill"></i></div>
+                            <div>
+                                <h3 class="font-bold text-slate-400 text-xs uppercase tracking-wider">আজকের মোট স্টাডি আওয়ারস</h3>
+                                <div class="flex items-end space-x-1"><span id="dashFocusHours" class="text-3xl font-black text-slate-800 dark:text-white">0</span><span class="text-slate-400 font-bold mb-1 text-sm">ঘণ্টা</span></div>
+                            </div>
+                        </div>
+                        <button onclick="switchView('focus-logger')" class="px-4 py-2.5 bg-brand-purple hover:bg-brand-indigo text-white font-bold text-sm rounded-xl flex items-center space-x-2 shadow-lg shadow-purple-500/20 smooth-transition">
+                            <i class="bi bi-plus-circle"></i><span>টাইম লগ করুন</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white dark:bg-charcoal-800 border border-slate-200 dark:border-slate-700 rounded-[2rem] p-6 shadow-sm">
+                            <h3 class="font-bold text-lg mb-1 flex items-center"><i class="bi bi-bar-chart-fill text-brand-purple mr-2"></i>টাস্ক অ্যানালাইসিস</h3>
+                            <p class="text-xs text-slate-400 mb-6">গত ৭ দিনের সম্পূর্ণ হওয়া জটিল, সাধারণ ও সহজ টাস্কের বিবরণ।</p>
+                            
+                            <div class="flex items-stretch h-40">
+                                <div class="w-8 flex flex-col justify-between text-[10px] text-slate-400 font-bold pb-6 text-right pr-2 border-r border-slate-200 dark:border-slate-700">
+                                    <span>Max</span><span></span><span></span><span>0</span>
+                                </div>
+                                <div id="taskChartContainer" class="flex-1 flex items-end justify-around pl-2 pb-1 space-x-2">
+                                    </div>
+                            </div>
+                            <div class="flex justify-center space-x-4 mt-4 text-[10px] font-bold text-slate-500 pt-3 border-t border-slate-100 dark:border-slate-700/50">
+                                <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-sm bg-red-500 mr-1.5"></span>কঠিন</span>
+                                <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-sm bg-yellow-500 mr-1.5"></span>সাধারণ</span>
+                                <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-sm bg-green-500 mr-1.5"></span>সহজ</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-charcoal-800 border border-slate-200 dark:border-slate-700 rounded-[2rem] p-6 shadow-sm">
+                            <h3 class="font-bold text-lg mb-1 flex items-center"><i class="bi bi-lightning-charge-fill text-yellow-500 mr-2"></i>ফোকাস স্টাডি অ্যানালাইসিস</h3>
+                            <p class="text-xs text-slate-400 mb-6">তারিখ অনুযায়ী প্রতিদিন কতক্ষণ পড়াশোনা (ঘণ্টা) করেছেন তার গ্রাফ।</p>
+                            
+                            <div class="flex items-stretch h-40">
+                                <div class="w-8 flex flex-col justify-between text-[10px] text-slate-400 font-bold pb-6 text-right pr-2 border-r border-slate-200 dark:border-slate-700">
+                                    <span>Max</span><span></span><span></span><span>0h</span>
+                                </div>
+                                <div id="focusChartContainer" class="flex-1 flex items-end justify-around pl-2 pb-1 space-x-2">
+                                    </div>
+                            </div>
+                            <div class="text-center mt-4 text-[10px] font-bold text-slate-400 pt-3 border-t border-slate-100 dark:border-slate-700/50">
+                                গত ১ সপ্তাহের স্টাডি আওয়ার ট্র্যাকিং ইনডেক্স
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="view-tasks" class="hidden space-y-6 animate-fade-in">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-2xl font-black">টাস্ক ও লাইভ ম্যানেজমেন্ট</h2>
+                            <p class="text-slate-400 text-xs">প্রতিদিনের সিলেবাস এবং পড়াশোনার ট্র্যাক শিট।</p>
+                        </div>
+                        <div class="flex space-x-3">
+                            <button onclick="switchView('archive')" class="px-5 py-3 rounded-2xl bg-slate-100 dark:bg-charcoal-800 text-slate-600 dark:text-slate-300 font-bold text-sm border border-slate-200 dark:border-slate-700 flex items-center space-x-2 hover:bg-slate-200 smooth-transition">
+                                <i class="bi bi-archive-fill text-brand-purple"></i><span>সংক্ষিপ্ত আর্কাইভ</span>
+                            </button>
+                            <button onclick="openTaskModal()" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-brand-indigo via-brand-purple to-brand-royal text-white font-bold text-sm shadow-lg shadow-purple-500/20 hover:scale-[1.02] smooth-transition flex items-center space-x-2">
+                                <i class="bi bi-plus-lg"></i><span>নতুন টাস্ক যোগ করুন</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-charcoal-800 border border-slate-200 dark:border-slate-700 rounded-[2.5rem] p-5 md:p-6 shadow-sm">
+                        <h3 class="font-bold text-md mb-4 text-slate-400 uppercase tracking-wider flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-brand-purple mr-2"></span>আজকের চলমান টাস্কসমূহ</h3>
+                        <div id="taskList" class="space-y-3"></div>
+                    </div>
+
+                    <div class="bg-white/40 dark:bg-charcoal-800/30 border border-slate-200 dark:border-red-900/20 rounded-[2.5rem] p-5 md:p-6">
+                        <h3 class="font-bold text-md mb-4 text-red-500 uppercase tracking-wider flex items-center"><i class="bi bi-exclamation-circle-fill mr-2"></i>অসম্পূর্ণ পড়া ও টাস্ক</h3>
+                        <div id="unfinishedList" class="space-y-3"></div>
+                    </div>
+                </div>
+
+                <div id="view-focus-logger" class="hidden space-y-6 animate-fade-in">
+                    <div class="max-w-xl mx-auto bg-white dark:bg-charcoal-800 border border-slate-200 dark:border-slate-700 rounded-[2.5rem] p-6 md:p-8 shadow-xl text-center relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-32 h-32 bg-yellow-500/5 rounded-full blur-2xl"></div>
+                        <h2 class="text-2xl font-black mb-1">পড়াশোনার সময় রেকর্ড করুন</h2>
+                        <p class="text-slate-400 text-xs mb-8">আজকে আপনি কতক্ষণ মনোযোগ দিয়ে পড়েছেন তা সিস্টেমে যোগ করুন।</p>
+                        
+                        <div class="w-36 h-36 rounded-full border-4 border-dashed border-brand-purple/40 flex flex-col items-center justify-center mx-auto mb-8 bg-slate-50 dark:bg-charcoal-900/50">
+                            <i class="bi bi-stopwatch text-3xl text-brand-purple mb-1"></i>
+                            <span class="text-xs text-slate-400 font-bold">লগ ডেটা</span>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-3 mb-6">
+                            <button onclick="quickAddFocus(0.5)" class="py-3 bg-slate-100 dark:bg-charcoal-900 text-slate-700 dark:text-slate-300 font-bold text-xs rounded-xl border border-slate-200 dark:border-slate-700 hover:border-brand-purple smooth-transition">+৩০ মিনিট</button>
+                            <button onclick="quickAddFocus(1.0)" class="py-3 bg-slate-100 dark:bg-charcoal-900 text-slate-700 dark:text-slate-300 font-bold text-xs rounded-xl border border-slate-200 dark:border-slate-700 hover:border-brand-purple smooth-transition">+১ ঘণ্টা</button>
+                            <button onclick="quickAddFocus(2.0)" class="py-3 bg-slate-100 dark:bg-charcoal-900 text-slate-700 dark:text-slate-300 font-bold text-xs rounded-xl border border-slate-200 dark:border-slate-700 hover:border-brand-purple smooth-transition">+২ ঘণ্টা</button>
+                        </div>
+
+                        <div class="relative flex items-center my-6">
+                            <div class="flex-grow border-t border-slate-200 dark:border-slate-700"></div>
+                            <span class="flex-shrink mx-4 text-slate-400 text-[10px] font-bold uppercase tracking-wider">অথবা কাস্টম ইনপুট</span>
+                            <div class="flex-grow border-t border-slate-200 dark:border-slate-700"></div>
+                        </div>
+
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="flex-1">
+                                <label class="block text-[11px] font-bold text-slate-400 text-left mb-1.5 uppercase">ঘণ্টা (Hours)</label>
+                                <input type="number" id="focusInputHours" placeholder="0" min="0" max="24" class="w-full text-center bg-slate-50 dark:bg-charcoal-900 border border-slate-200 dark:border-slate-700 rounded-xl py-3.5 focus:outline-none focus:border-brand-purple font-bold">
+                            </div>
+                            <div class="text-xl font-bold pt-5 text-slate-400">:</div>
+                            <div class="flex-1">
+                                <label class="block text-[11px] font-bold text-slate-400 text-left mb-1.5 uppercase">মিনিট (Minutes)</label>
+                                <input type="number" id="focusInputMins" placeholder="00" min="0" max="59" class="w-full text-center bg-slate-50 dark:bg-charcoal-900 border border-slate-200 dark:border-slate-700 rounded-xl py-3.5 focus:outline-none focus:border-brand-purple font-bold">
+                            </div>
+                        </div>
+
+                        <button onclick="saveManualFocusTime()" class="w-full py-4 bg-brand-purple hover:bg-brand-indigo text-white font-bold rounded-2xl text-sm shadow-xl shadow-purple-950/20 smooth-transition">টাইম শিটে ডাটা সংরক্ষণ করুন</button>
+                    </div>
+                </div>
+
+                <div id="view-routine" class="hidden space-y-6 animate-fade-in">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-2xl font-black">রুটিন প্ল্যানার</h2>
+                            <p class="text-slate-400 text-xs">আপনার সপ্তাহের ক্লাস এবং সেলফ স্টাডি রুটিন ট্র্যাকিং।</p>
+                        </div>
+                        <button onclick="openRoutineModal()" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-brand-indigo via-brand-purple to-brand-royal text-white font-bold text-sm shadow-lg shadow-purple-500/20 hover:scale-[1.02] smooth-transition flex items-center space-x-2">
+                            <i class="bi bi-calendar-plus"></i><span>রুটিন স্লট যোগ করুন</span>
+                        </button>
+                    </div>
+                    <div id="routineGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </div>
+
+                <div id="view-notes" class="hidden space-y-6 animate-fade-in">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="text-2xl font-black">স্মার্ট নোটবুক</h2>
+                            <p class="text-slate-400 text-xs">তাৎক্ষণিক আইডিয়া, সূত্র বা রিভিশন নোট লিখে রাখুন।</p>
+                        </div>
+                        <button onclick="openNoteModal()" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-brand-indigo via-brand-purple to-brand-royal text-white font-bold text-sm shadow-lg shadow-purple-500/20 hover:scale-[1.02] smooth-transition flex items-center space-x-2">
+                            <i class="bi bi-pencil-square"></i><span>নতুন স্মার্ট নোট</span>
+                        </button>
+                    </div>
+                    <div id="notesGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+                </div>
+
+                <div id="view-archive" class="hidden space-y-6 animate-fade-in">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="text-2xl font-black">সংক্ষিপ্ত আর্কাইভ বোর্ড</h2>
+                            <p class="text-slate-400 text-xs">এখানে সম্পন্ন হওয়া কাজের শুধু অতিপ্রয়োজনীয় বিবরণী থাকে।</p>
+                        </div>
+                        <button onclick="downloadArchiveData()" class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center space-x-2 shadow-lg shadow-emerald-500/10 smooth-transition">
+                            <i class="bi bi-download"></i><span>আর্কাইভ (.txt) ডাউনলোড করুন</span>
+                        </button>
+                    </div>
+                    <div class="bg-white dark:bg-charcoal-800 border border-slate-200 dark:border-slate-700 rounded-[2.5rem] p-5 md:p-6 shadow-sm">
+                        <div id="archiveList" class="space-y-2.5"></div>
+                    </div>
+                </div>
+
+                <div id="view-tips" class="hidden space-y-6 animate-fade-in">
+                    <div>
+                        <h2 class="text-2xl font-black">১৫টি সায়েন্টিফিক স্টাডি হ্যাকস</h2>
+                        <p class="text-slate-400 text-xs">স্মৃতিশক্তি বাড়াতে এবং পড়া দীর্ঘস্থায়ী মনে রাখার বৈজ্ঞানিক কার্যপ্রণালী।</p>
+                    </div>
+                    <div id="hacksContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        </div>
+                </div>
+
+                <div id="view-profile" class="hidden space-y-6 animate-fade-in">
+                    <div class="bg-white dark:bg-charcoal-800 border border-slate-200 dark:border-slate-700 rounded-[2.5rem] p-6 md:p-8 relative overflow-hidden shadow-sm">
+                        <div class="flex flex-col sm:flex-row items-center gap-6">
+                            <div class="relative w-24 h-24 shrink-0">
+                                <img id="profAvatar" src="" class="w-full h-full rounded-2xl object-cover ring-4 ring-brand-purple/20 shadow-xl" alt="Avatar">
+                                <div class="absolute -bottom-2 -right-2 bg-brand-purple text-white rounded-xl p-2 w-8 h-8 flex items-center justify-center text-xs shadow-md cursor-pointer" onclick="openOnboardingEdit()"><i class="bi bi-pencil"></i></div>
+                            </div>
+                            <div class="text-center sm:text-left flex-1 space-y-1.5">
+                                <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                                    <h2 id="profName" class="text-2xl font-black tracking-tight">User</h2>
+                                    <span class="bg-brand-purple/10 text-brand-purple text-[11px] font-bold px-3 py-1 rounded-full border border-brand-purple/20 self-center sm:self-auto" id="profGroup">Science</span>
+                                </div>
+                                <p class="text-slate-400 font-medium text-xs">SSC Batch: <span id="profBatch" class="text-brand-indigo font-bold">2027</span> • জয়েনিং ডেট: <span id="profJoinDate" class="font-bold text-slate-500"></span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        <div class="bg-white dark:bg-charcoal-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 text-center shadow-sm">
+                            <span class="text-slate-400 font-bold text-[10px] uppercase block mb-1">সম্পন্ন টাস্ক</span>
+                            <h2 id="profCompTasksCount" class="text-3xl font-black text-brand-purple">0</h2>
+                        </div>
+                        <div class="bg-white dark:bg-charcoal-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 text-center shadow-sm">
+                            <span class="text-slate-400 font-bold text-[10px] uppercase block mb-1">মোট স্মার্ট নোটস</span>
+                            <h2 id="profNotesCount" class="text-3xl font-black text-cyan-500">0</h2>
+                        </div>
+                        <div class="bg-white dark:bg-charcoal-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 text-center col-span-2 md:col-span-1 shadow-sm flex flex-col justify-center items-center">
+                            <span class="text-slate-400 font-bold text-[10px] uppercase block mb-1">সিস্টেম ইঞ্জিন</span>
+                            <h2 class="text-sm font-black text-slate-700 dark:text-white uppercase mt-0.5">V3.6 Pro Core</h2>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-charcoal-800 via-brand-purple/20 to-brand-indigo/10 border border-brand-purple/20 rounded-[2.5rem] p-8 text-center shadow-lg shadow-purple-950/20">
+                        <h3 class="font-bold text-xs mb-2 text-slate-400 uppercase tracking-wider">আপনার সামগ্রিক স্টাডি স্কোর</h3>
+                        <div class="flex justify-center items-end space-x-1.5">
+                            <h1 class="text-5xl font-black" id="studyScore">0.0</h1>
+                            <span class="text-xl font-bold text-slate-400 mb-1">/ 10</span>
+                        </div>
+                        <p id="studyBadge" class="mt-4 font-bold text-xs bg-white/5 dark:bg-black/40 inline-block px-5 py-1.5 rounded-full border border-slate-200 dark:border-slate-700">তথ্য বিশ্লেষণ করা হচ্ছে</p>
+                    </div>
+
+                    <div class="pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-3 justify-center sm:justify-start">
+                        <button onclick="openOnboardingEdit()" class="px-5 py-3 rounded-xl bg-slate-100 dark:bg-charcoal-800 text-slate-700 dark:text-slate-300 font-bold text-xs hover:bg-slate-200 smooth-transition"><i class="bi bi-pencil-square mr-2"></i>প্রোফাইল সম্পাদন</button>
+                        <button onclick="confirmReset()" class="px-5 py-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-500 font-bold text-xs hover:bg-red-500 hover:text-white smooth-transition"><i class="bi bi-trash3-fill mr-2"></i>সমস্ত ডাটা মুছুন</button>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/80 dark:bg-charcoal-900/80 glass border-t border-slate-200/60 dark:border-slate-800/60 flex justify-around items-center h-16 pb-safe">
+        <button onclick="switchView('dashboard')" class="mob-nav-btn flex flex-col items-center justify-center space-y-0.5 text-brand-purple w-14 h-full" id="mob-nav-dashboard">
+            <i class="bi bi-grid-1x2-fill text-lg"></i><span class="text-[9px] font-bold">হোম</span>
+        </button>
+        <button onclick="switchView('tasks')" class="mob-nav-btn flex flex-col items-center justify-center space-y-0.5 text-slate-400 w-14 h-full" id="mob-nav-tasks">
+            <i class="bi bi-check2-square text-lg"></i><span class="text-[9px] font-bold">টাস্ক</span>
+        </button>
+        <button onclick="switchView('notes')" class="mob-nav-btn flex flex-col items-center justify-center space-y-0.5 text-slate-400 w-14 h-full" id="mob-nav-notes">
+            <i class="bi bi-journal-text text-lg"></i><span class="text-[9px] font-bold">নোটস</span>
+        </button>
+        <button onclick="switchView('profile')" class="mob-nav-btn flex flex-col items-center justify-center space-y-0.5 text-slate-400 w-14 h-full" id="mob-nav-profile">
+            <i class="bi bi-person-circle text-lg"></i><span class="text-[9px] font-bold">প্রোফাইল</span>
+        </button>
+    </nav>
+
+
+    <div id="onboardingModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-50 dark:bg-charcoal-900 flex items-center justify-center p-4">
+        <div class="max-w-md w-full bg-white dark:bg-charcoal-800 rounded-[2.5rem] p-6 md:p-8 border border-slate-200 dark:border-slate-700 shadow-2xl relative">
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-brand-indigo via-brand-purple to-brand-royal flex items-center justify-center shadow-xl mx-auto mb-3">
+                    <span class="text-white font-black text-2xl">∞</span>
+                </div>
+                <h3 class="text-xl font-black">Infinity Aura Setup</h3>
+                <p class="text-slate-400 text-xs mt-0.5">আপনার একাডেমিক প্রোফাইল সেটআপ করুন</p>
+            </div>
+            
+            <form onsubmit="saveProfile(event)" class="space-y-4">
+                <div class="text-center mb-4">
+                    <div class="relative w-20 h-20 mx-auto group mb-1.5">
+                        <img id="avatarPreview" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80" class="w-full h-full rounded-2xl object-cover ring-2 border-brand-purple" alt="Avatar Preview">
+                        <input type="file" id="avatarUpload" accept="image/*" onchange="handleImage(event)" class="hidden">
+                        <div onclick="document.getElementById('avatarUpload').click()" class="absolute inset-0 bg-black/40 rounded-2xl flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"><i class="bi bi-camera text-white"></i></div>
+                    </div>
+                    <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">প্রোফাইল ইমেজ</span>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5">আপনার নাম</label>
+                    <input type="text" id="obName" required class="w-full bg-slate-50 dark:bg-charcoal-900/50 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-purple font-semibold smooth-transition">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5">এসএসসি ব্যাচ</label>
+                        <input type="number" id="obBatch" value="2027" required class="w-full bg-slate-50 dark:bg-charcoal-900/50 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-purple font-semibold smooth-transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5">গ্রুপ / বিভাগ</label>
+                        <select id="obGroup" class="w-full bg-slate-50 dark:bg-charcoal-900/50 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-purple font-semibold smooth-transition">
+                            <option value="Science">Science</option>
+                            <option value="Commerce">Commerce</option>
+                            <option value="Arts">Arts</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-brand-purple hover:bg-brand-indigo text-white py-4 rounded-xl font-bold text-sm shadow-lg shadow-purple-500/10 mt-2 smooth-transition">সিস্টেম ইঞ্জিন অ্যাক্টিভেট করুন</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="taskModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
+        <div class="max-w-md w-full bg-white dark:bg-charcoal-800 rounded-[2.5rem] p-6 border border-slate-200 dark:border-slate-700 shadow-2xl">
+            <div class="flex justify-between items-center mb-5">
+                <h3 class="font-black text-lg"><i class="bi bi-plus-circle-fill text-brand-purple mr-2"></i>নতুন স্টাডি টাস্ক যোগ করুন</h3>
+                <button onclick="closeModal('taskModal')" class="p-1.5 bg-slate-100 dark:bg-charcoal-700 rounded-xl hover:text-red-500 smooth-transition"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5">টাস্ক / সাবজেক্টের নাম</label>
+                    <input type="text" id="taskInput" placeholder="উদাঃ উচ্চতর গণিত" class="w-full bg-slate-50 dark:bg-charcoal-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-purple font-semibold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5">অধ্যায়ের নাম</label>
+                    <input type="text" id="taskChapterInput" placeholder="উদাঃ অধ্যায় ২ (বীজগাণিতিক রাশি)" class="w-full bg-slate-50 dark:bg-charcoal-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-purple font-semibold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5">টাস্কের জটিলতা নির্ধারণ করুন</label>
+                    <div class="grid grid-cols-3 gap-3">
+                        <button onclick="setTaskCategorySelection('hard')" id="catBtn-hard" class="py-3 rounded-xl border-2 border-transparent font-bold text-xs bg-red-500/10 text-red-500 border-red-500/40">কঠিন (Hard)</button>
+                        <button onclick="setTaskCategorySelection('normal')" id="catBtn-normal" class="py-3 rounded-xl border-2 border-transparent font-bold text-xs bg-yellow-500/10 text-yellow-500">সাধারণ (Normal)</button>
+                        <button onclick="setTaskCategorySelection('easy')" id="catBtn-easy" class="py-3 rounded-xl border-2 border-transparent font-bold text-xs bg-green-500/10 text-green-500">সহজ (Easy)</button>
+                    </div>
+                </div>
+                <button onclick="addTask()" class="w-full bg-brand-purple text-white py-4 rounded-xl font-bold text-sm shadow-lg shadow-purple-500/10 smooth-transition mt-2">সংরক্ষণ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="routineModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="max-w-md w-full bg-white dark:bg-charcoal-800 rounded-[2.5rem] p-6 border border-slate-200 dark:border-slate-700 shadow-2xl">
+            <div class="flex justify-between items-center mb-5">
+                <h3 class="font-black text-lg">রুটিন স্লট যুক্ত করুন</h3>
+                <button onclick="closeModal('routineModal')" class="p-1.5 bg-slate-100 dark:bg-charcoal-700 rounded-xl"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5">সপ্তাহের দিন নির্বাচন করুন</label>
+                    <select id="routineDay" class="w-full bg-slate-50 dark:bg-charcoal-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 font-semibold focus:outline-none">
+                        <option value="Saturday">শনিবার (Saturday)</option>
+                        <option value="Sunday">রবিবার (Sunday)</option>
+                        <option value="Monday">সোমবার (Monday)</option>
+                        <option value="Tuesday">মঙ্গলবার (Tuesday)</option>
+                        <option value="Wednesday">বুধবার (Wednesday)</option>
+                        <option value="Thursday">বৃহস্পতিবার (Thursday)</option>
+                        <option value="Friday">শুক্রবার (Friday)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5">বিষয় / ক্লাসের নাম</label>
+                    <input type="text" id="routineSubject" placeholder="উদাঃ পদার্থবিজ্ঞান" class="w-full bg-slate-50 dark:bg-charcoal-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 font-semibold focus:outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5">সময়কাল</label>
+                        <input type="text" id="routineTime" placeholder="উদাঃ সকাল ০৮:০০ - ০৯:৩০" class="w-full bg-slate-50 dark:bg-charcoal-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 font-semibold focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5">ছোট নোট</label>
+                        <input type="text" id="routineNote" placeholder="উদাঃ রিভিশন + ল্যাব খাতা" class="w-full bg-slate-50 dark:bg-charcoal-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 font-semibold focus:outline-none">
+                    </div>
+                </div>
+                <button onclick="addRoutine()" class="w-full bg-brand-purple text-white py-4 rounded-xl font-bold text-sm smooth-transition">রুটিনে সেভ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="noteModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="max-w-lg w-full bg-white dark:bg-charcoal-800 rounded-[2.5rem] p-6 border border-slate-200 dark:border-slate-700 shadow-2xl">
+            <div class="flex justify-between items-center mb-5">
+                <h3 class="font-black text-lg">স্মার্ট নোটপ্যাড স্লট</h3>
+                <button onclick="closeModal('noteModal')" class="p-1.5 bg-slate-100 dark:bg-charcoal-700 rounded-xl"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div class="space-y-4">
+                <input type="text" id="noteTitle" placeholder="নোটের শিরোনাম..." class="w-full bg-slate-50 dark:bg-charcoal-900/50 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3.5 font-bold text-base focus:outline-none focus:border-brand-purple">
+                <textarea id="noteContent" rows="6" placeholder="আপনার গুরুত্বপূর্ণ পড়াশোনার নোট এখানে টাইপ করুন..." class="w-full bg-slate-50 dark:bg-charcoal-900/50 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-brand-purple resize-none"></textarea>
+                <button onclick="addNote()" class="w-full bg-brand-purple text-white py-4 rounded-xl font-bold text-sm smooth-transition">নোটবুক মেমরিতে সেভ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="examDateModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="max-w-sm w-full bg-white dark:bg-charcoal-800 rounded-[2.5rem] p-6 border border-slate-200 dark:border-slate-700 shadow-2xl">
+            <div class="flex justify-between items-center mb-5">
+                <h3 class="font-black text-lg">পরীক্ষার তারিখ সেটআপ</h3>
+                <button onclick="closeModal('examDateModal')" class="p-1.5 bg-slate-100 dark:bg-charcoal-700 rounded-xl"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <input type="date" id="examDateInput" class="w-full bg-slate-50 dark:bg-charcoal-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3.5 focus:outline-none focus:border-brand-purple font-bold mb-4">
+            <button onclick="saveExamDate()" class="w-full bg-brand-purple text-white py-4 rounded-xl font-bold text-sm smooth-transition">তারিখ নিশ্চিত করুন</button>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed top-6 left-1/2 transform -translate-x-1/2 z-50 bg-white dark:bg-charcoal-800 border border-slate-200 dark:border-slate-700 px-5 py-3.5 rounded-2xl shadow-2xl opacity-0 translate-y-[-150%] transition-all duration-300 flex items-center space-x-3 pointer-events-none">
+        <div id="toastIcon"></div>
+        <span id="toastMsg" class="text-xs font-bold text-slate-700 dark:text-slate-200">Success Pipeline</span>
+    </div>
+
+
+    <script>
+        // Strictly Format Dates for Universal Compatibility
+        function getStrictDate(d) {
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+        
+        // Reactive System State Engine
+        let appData = {
+            profile: null,
+            tasks: [],
+            archive: [],
+            notes: [],
+            routine: {},
+            focusLogs: {} 
+        };
+
+        let selectedCategory = 'hard';
+        let tempAvatar = "";
+
+        // Standard 15 Scientific Study Hacks Configuration Setup
+        const scientificHacks = [
+            { icon: "bi-arrow-repeat", color: "text-purple-500", bg: "bg-purple-500/10", title: "Spaced Repetition", desc: "নির্দিষ্ট বিরতিতে (১ দিন, ৩ দিন, ৭ দিন) পড়া রিভিশন দেওয়া। এতে পড়া দীর্ঘস্থায়ীভাবে নিউরনে সেভ হয়।" },
+            { icon: "bi-clock-history", color: "text-red-500", bg: "bg-red-500/10", title: "Pomodoro Technique", desc: "২৫ মিনিট একটানা গভীর ফোকাস দিয়ে পড়া এবং ৫ মিনিটের রিল্যাক্স ব্রেক নেওয়া। এতে ক্লান্তি আসেনা।" },
+            { icon: "bi-person-video3", color: "text-emerald-500", bg: "bg-emerald-500/10", title: "Feynman Technique", desc: "কোনো জটিল বিষয় নিজে বুঝে তা খুব সহজ ভাষায় অন্য কাউকে বা কাল্পনিকভাবে নিজেকে বোঝানো।" },
+            { icon: "bi-brain-fill", color: "text-blue-500", bg: "bg-blue-500/10", title: "Active Recall", desc: "শুধু রিডিং না পড়ে, বই বন্ধ করে নিজে নিজেকে কুইজ করা। এতে ব্রেনের ইনফরমেশন রিট্রিভাল ক্ষমতা বাড়ে।" },
+            { icon: "bi-lightning-charge-fill", color: "text-amber-500", bg: "bg-amber-500/10", title: "Eat the Frog", desc: "দিনের সবচেয়ে কঠিন ও জটিল সাবজেক্ট বা চ্যাপ্টারটি সকাল সকাল সবার আগে শেষ করা।" },
+            { icon: "bi-pen-fill", color: "text-rose-500", bg: "bg-rose-500/10", title: "Blurting Method", desc: "একটি অধ্যায় সম্পূর্ণ পড়ার পর বই বন্ধ করে একটি কাগজে যা যা মনে পড়ে দ্রুত লিখে ভুলগুলো চিহ্নিত করা।" },
+            { icon: "bi-layers-half", color: "text-cyan-500", bg: "bg-cyan-500/10", title: "Leitner System", desc: "ফ্ল্যাশকার্ড ব্যবহার করে পড়ার মেথড। ভুল হওয়া কার্ড বারবার পড়া এবং সঠিক কার্ড দেরিতে রিভিশন দেওয়া।" },
+            { icon: "bi-book", color: "text-indigo-500", bg: "bg-indigo-500/10", title: "SQ3R Method", desc: "Survey, Question, Read, Recite, Review - এই ৫ ধাপে যেকোনো নতুন অধ্যায় গভীরভাবে আয়ত্ত করা।" },
+            { icon: "bi-pie-chart", color: "text-teal-500", bg: "bg-teal-500/10", title: "80/20 Pareto Rule", desc: "সিলেবাসের সেই ২০% গুরুত্বপূর্ণ অংশ খুঁজে বের করা যেখান থেকে পরীক্ষায় ৮০% প্রশ্ন আসে।" },
+            { icon: "bi-pause-circle", color: "text-orange-500", bg: "bg-orange-500/10", title: "Zeigarnik Effect", desc: "পড়া মাঝপথে একটু অসম্পূর্ণ রেখে ব্রেক দেওয়া, যাতে ব্রেন ওটা মনে রাখতে ব্যাকগ্রাউন্ডে কাজ করতে থাকে।" },
+            { icon: "bi-building-fill-gear", color: "text-sky-500", bg: "bg-sky-500/10", title: "Memory Palace Method", desc: "নিজের পরিচিত কোনো ঘরের বিভিন্ন আসবাবপত্রের সাথে পড়া মনে রাখার ভিজ্যুয়াল কানেকশন তৈরি করা।" },
+            { icon: "bi-shuffle", color: "text-fuchsia-500", bg: "bg-fuchsia-500/10", title: "Interleaving Concept", desc: "টানা এক সাবজেক্ট না পড়ে ঘুরিয়ে ফিরিয়ে ভিন্ন ভিন্ন টপিক পড়া, যা ব্লকিং স্ট্রেস কমায়।" },
+            { icon: "bi-image", color: "text-violet-500", bg: "bg-violet-500/10", title: "Dual Coding", desc: "পড়ার সাথে সাথে খাতার একপাশে ফ্লো-চার্ট, ডায়াগ্রাম বা মাইন্ড ম্যাপ এঁকে মনে রাখার চেষ্টা করা।" },
+            { icon: "bi-hourglass", color: "text-pink-500", bg: "bg-pink-500/10", title: "The 2-Minute Rule", desc: "পড়তে অলসতা লাগলে ব্রেনকে বলুন 'মাত্র ২ মিনিট পড়বো'। শুরু করার পর অলসতা কেটে যায়।" },
+            { icon: "bi-geo-alt-fill", color: "text-lime-500", bg: "bg-lime-500/10", title: "Environment Swap", desc: "পড়াশোনায় একঘেয়েমি দূর করতে মাঝে মাঝে পড়ার টেবিল বা ঘরের কোণ পরিবর্তন করে বসা।" }
+        ];
+
+        // Lifecycle Loader Init Setup
+        window.addEventListener('DOMContentLoaded', () => {
+            loadStorageEngine();
+            renderStaticHacks();
+            setupKeyboardAutoSave(); // Added from previous fixes
+            
+            if(!appData.profile) {
+                document.getElementById('onboardingModal').classList.remove('hidden');
+            } else {
+                document.getElementById('appContainer').classList.remove('hidden');
+                document.getElementById('appContainer').classList.add('flex');
+                refreshUI();
+            }
+            setInterval(updateExamCountdown, 1000);
+        });
+
+        // Setup Keyboard "Enter" Submit listeners for modals
+        function setupKeyboardAutoSave() {
+            document.getElementById('taskInput').addEventListener('keydown', (e) => { if(e.key === 'Enter') { e.preventDefault(); addTask(); } });
+            document.getElementById('taskChapterInput').addEventListener('keydown', (e) => { if(e.key === 'Enter') { e.preventDefault(); addTask(); } });
+            
+            document.getElementById('noteTitle').addEventListener('keydown', (e) => { if(e.key === 'Enter') { e.preventDefault(); document.getElementById('noteContent').focus(); } });
+            
+            document.getElementById('routineSubject').addEventListener('keydown', (e) => { if(e.key === 'Enter') { e.preventDefault(); addRoutine(); } });
+            document.getElementById('routineTime').addEventListener('keydown', (e) => { if(e.key === 'Enter') { e.preventDefault(); addRoutine(); } });
+            document.getElementById('routineNote').addEventListener('keydown', (e) => { if(e.key === 'Enter') { e.preventDefault(); addRoutine(); } });
+        }
+
+        // Core Storage Controllers
+        function loadStorageEngine() {
+            const stored = localStorage.getItem('inf_aura_v36_data');
+            if(stored) {
+                try { appData = JSON.parse(stored); } catch(e) { console.error("Data pipeline corrupt", e); }
+            }
+            if(!appData.tasks) appData.tasks = [];
+            if(!appData.archive) appData.archive = [];
+            if(!appData.notes) appData.notes = [];
+            if(!appData.routine) appData.routine = {};
+            if(!appData.focusLogs) appData.focusLogs = {};
+        }
+
+        function saveStorageEngine() {
+            localStorage.setItem('inf_aura_v36_data', JSON.stringify(appData));
+        }
+
+        // Static List Render Loop Setup
+        function renderStaticHacks() {
+            const container = document.getElementById('hacksContainer');
+            container.innerHTML = scientificHacks.map(h => `
+                <div class="bg-white dark:bg-charcoal-800 p-6 rounded-[2rem] border border-slate-200 dark:border-slate-700/70 shadow-sm hover:shadow-md smooth-transition">
+                    <div class="w-12 h-12 rounded-2xl ${h.bg} ${h.color} flex items-center justify-center text-xl mb-4"><i class="bi ${h.icon}"></i></div>
+                    <h3 class="font-bold text-base mb-1.5">${h.title}</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${h.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        // View Router Switching Engine
+        function switchView(viewId) {
+            const sections = ['dashboard', 'tasks', 'focus-logger', 'routine', 'notes', 'archive', 'tips', 'profile'];
+            sections.forEach(s => {
+                const el = document.getElementById(`view-${s}`);
+                if(el) {
+                    if(s === viewId) el.classList.remove('hidden');
+                    else el.classList.add('hidden');
+                }
+            });
+
+            // Handle Mobile Bottom Tab Active State Styles Accent
+            const mobTabs = ['dashboard', 'tasks', 'notes', 'profile'];
+            mobTabs.forEach(tab => {
+                const btn = document.getElementById(`mob-nav-${tab}`);
+                if(btn) {
+                    if(tab === viewId) {
+                        btn.className = "mob-nav-btn flex flex-col items-center justify-center space-y-0.5 text-brand-purple w-14 h-full";
+                    } else {
+                        btn.className = "mob-nav-btn flex flex-col items-center justify-center space-y-0.5 text-slate-400 w-14 h-full";
+                    }
+                }
+            });
+
+            // Close Side Drawer Frame if Open
+            if(!document.getElementById('sideDrawer').classList.contains('-translate-x-full')) {
+                toggleDrawer();
+            }
+
+            // Set Header Text
+            const titleMap = {
+                'dashboard': 'ড্যাশবোর্ড', 'tasks': 'টাস্ক ও লাইভ ম্যানেজমেন্ট', 'focus-logger': 'ফোকাস লগার',
+                'routine': 'রুটিন প্ল্যানার', 'notes': 'স্মার্ট নোটবুক', 'archive': 'সংক্ষিপ্ত আর্কাইভ',
+                'tips': '১৫টি সায়েন্টিফিক স্টাডি হ্যাকস', 'profile': 'প্রোফাইল পারফরম্যান্স'
+            };
+            document.getElementById('headerTitle').innerText = titleMap[viewId] || 'Infinity Aura';
+            
+            refreshUI();
+        }
+
+        function toggleDrawer() {
+            document.getElementById('sideDrawer').classList.toggle('-translate-x-full');
+            document.getElementById('drawerOverlay').classList.toggle('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        // Canvas Based Image Compressor (Fixes Size Limit Errors)
+        function handleImage(e) {
+            const file = e.target.files[0];
+            if(!file) return;
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const MAX_WIDTH = 250;
+                    const MAX_HEIGHT = 250;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > MAX_WIDTH) { height *= MAX_WIDTH / width; width = MAX_WIDTH; }
+                    } else {
+                        if (height > MAX_HEIGHT) { width *= MAX_HEIGHT / height; height = MAX_HEIGHT; }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    
+                    // Compress to fit LocalStorage perfectly
+                    tempAvatar = canvas.toDataURL('image/jpeg', 0.8);
+                    document.getElementById('avatarPreview').src = tempAvatar;
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveProfile(e) {
+            e.preventDefault();
+            const name = document.getElementById('obName').value.trim();
+            const batch = parseInt(document.getElementById('obBatch').value);
+            const group = document.getElementById('obGroup').value;
+
+            if(!appData.profile) appData.profile = {};
+            appData.profile.name = name;
+            appData.profile.batch = batch;
+            appData.profile.group = group;
+            if(!appData.profile.joinDate) appData.profile.joinDate = new Date().toLocaleDateString('bn-BD');
+            
+            // Assign new compressed avatar or keep old one
+            if(tempAvatar) appData.profile.avatar = tempAvatar;
+            else if (!appData.profile.avatar) appData.profile.avatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=7c3aed&color=fff`;
+
+            try {
+                saveStorageEngine();
+                document.getElementById('onboardingModal').classList.add('hidden');
+                document.getElementById('appContainer').classList.remove('hidden');
+                document.getElementById('appContainer').classList.add('flex');
+                
+                showToast("প্রোফাইল সফলভাবে সংরক্ষিত হয়েছে!");
+                refreshUI();
+            } catch(error) {
+                showToast("ছবিটি অনেক বড়! দয়া করে ছোট সাইজের ছবি দিন।", "err");
+            }
+        }
+
+        function openOnboardingEdit() {
+            if(appData.profile) {
+                document.getElementById('obName').value = appData.profile.name;
+                document.getElementById('obBatch').value = appData.profile.batch;
+                document.getElementById('obGroup').value = appData.profile.group;
+                if(appData.profile.avatar) document.getElementById('avatarPreview').src = appData.profile.avatar;
+                tempAvatar = ""; // Reset for new upload attempt
+            }
+            document.getElementById('onboardingModal').classList.remove('hidden');
+        }
+
+        // Live Dynamic Exam Countdown Track Engine (00 Default State)
+        function openExamModal() {
+            if(appData.profile && appData.profile.examDate) {
+                document.getElementById('examDateInput').value = appData.profile.examDate;
+            }
+            document.getElementById('examDateModal').classList.remove('hidden');
+        }
+
+        function saveExamDate() {
+            const val = document.getElementById('examDateInput').value;
+            if(!val) return;
+            if(!appData.profile) appData.profile = {};
+            appData.profile.examDate = val;
+            saveStorageEngine();
+            closeModal('examDateModal');
+            showToast("পরীক্ষার তারিখ সেট করা হয়েছে!");
+            updateExamCountdown();
+        }
+
+        function updateExamCountdown() {
+            if(!appData.profile || !appData.profile.examDate) {
+                document.getElementById('cdDays').innerText = "00";
+                document.getElementById('cdHours').innerText = "00";
+                document.getElementById('cdMins').innerText = "00";
+                document.getElementById('cdSecs').innerText = "00";
+                return;
+            }
+            const target = new Date(appData.profile.examDate + "T00:00:00").getTime();
+            const now = new Date().getTime();
+            const diff = target - now;
+
+            if(diff <= 0) {
+                document.getElementById('cdDays').innerText = "00";
+                document.getElementById('cdHours').innerText = "00";
+                document.getElementById('cdMins').innerText = "00";
+                document.getElementById('cdSecs').innerText = "00";
+                return;
+            }
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('cdDays').innerText = d < 10 ? "0" + d : d;
+            document.getElementById('cdHours').innerText = h < 10 ? "0" + h : h;
+            document.getElementById('cdMins').innerText = m < 10 ? "0" + m : m;
+            document.getElementById('cdSecs').innerText = s < 10 ? "0" + s : s;
+        }
+
+        // Dedicated Task Creation Logic Engine
+        function openTaskModal() {
+            document.getElementById('taskInput').value = "";
+            document.getElementById('taskChapterInput').value = "";
+            setTaskCategorySelection('hard');
+            document.getElementById('taskModal').classList.remove('hidden');
+        }
+
+        function setTaskCategorySelection(cat) {
+            selectedCategory = cat;
+            ['hard', 'normal', 'easy'].forEach(c => {
+                const btn = document.getElementById(`catBtn-${c}`);
+                if(c === cat) {
+                    if(c === 'hard') btn.className = "py-3 rounded-xl border-2 font-bold text-xs bg-red-500/10 text-red-500 border-red-500/40";
+                    if(c === 'normal') btn.className = "py-3 rounded-xl border-2 font-bold text-xs bg-yellow-500/10 text-yellow-500 border-yellow-500/40";
+                    if(c === 'easy') btn.className = "py-3 rounded-xl border-2 font-bold text-xs bg-green-500/10 text-green-500 border-green-500/40";
+                } else {
+                    btn.className = `py-3 rounded-xl border-2 border-transparent font-bold text-xs bg-slate-100 dark:bg-charcoal-900 text-slate-400`;
+                }
+            });
+        }
+
+        function addTask() {
+            const title = document.getElementById('taskInput').value.trim();
+            const chapter = document.getElementById('taskChapterInput').value.trim();
+            if(!title || !chapter) {
+                showToast("অনুগ্রহ করে সব তথ্য প্রদান করুন!", "err");
+                return;
+            }
+
+            const task = {
+                id: Date.now(),
+                title: title,
+                chapter: chapter,
+                category: selectedCategory,
+                completed: false,
+                completedDate: null,
+                createdDate: getStrictDate(new Date()) // Assign strictly formatted date
+            };
+
+            appData.tasks.push(task);
+            saveStorageEngine();
+            closeModal('taskModal');
+            showToast("নতুন স্টাডি টাস্ক যোগ করা হয়েছে!");
+            refreshUI();
+        }
+
+        function toggleTaskComplete(id) {
+            const idx = appData.tasks.findIndex(t => t.id === id);
+            if(idx !== -1) {
+                appData.tasks[idx].completed = true;
+                appData.tasks[idx].completedDate = getStrictDate(new Date()); // Save strictly formatted date for charts
+                
+                // Automatically transfer over into Archive
+                appData.archive.push(appData.tasks[idx]);
+                appData.tasks.splice(idx, 1);
+                
+                saveStorageEngine();
+                showToast("টাস্ক সম্পন্ন এবং আর্কাইভে স্থানান্তরিত!");
+                refreshUI();
+            }
+        }
+
+        function deleteTask(id, pool='tasks') {
+            if(pool === 'tasks') {
+                appData.tasks = appData.tasks.filter(t => t.id !== id);
+            } else {
+                appData.archive = appData.archive.filter(t => t.id !== id);
+            }
+            saveStorageEngine();
+            showToast("টাস্ক তালিকা থেকে অপসারিত!", "err");
+            refreshUI();
+        }
+
+        // Beautiful Focus Input Controllers Setup
+        function quickAddFocus(hours) {
+            const todayStr = getStrictDate(new Date());
+            if(!appData.focusLogs[todayStr]) appData.focusLogs[todayStr] = 0;
+            appData.focusLogs[todayStr] = parseFloat((appData.focusLogs[todayStr] + hours).toFixed(2));
+            saveStorageEngine();
+            showToast(`+${hours} ঘণ্টা স্টাডি টাইম লগ করা হয়েছে!`);
+            switchView('dashboard');
+        }
+
+        function saveManualFocusTime() {
+            const h = parseFloat(document.getElementById('focusInputHours').value) || 0;
+            const m = parseFloat(document.getElementById('focusInputMins').value) || 0;
+            
+            if(h === 0 && m === 0) {
+                showToast("অনুগ্রহ করে সঠিক সময় ইনপুট দিন!", "err");
+                return;
+            }
+
+            const totalHours = parseFloat((h + (m / 60)).toFixed(2));
+            const todayStr = getStrictDate(new Date());
+            
+            if(!appData.focusLogs[todayStr]) appData.focusLogs[todayStr] = 0;
+            appData.focusLogs[todayStr] = parseFloat((appData.focusLogs[todayStr] + totalHours).toFixed(2));
+            saveStorageEngine();
+            
+            document.getElementById('focusInputHours').value = "";
+            document.getElementById('focusInputMins').value = "";
+            
+            showToast("স্টাডি টাইমলগ সংরক্ষণ সম্পন্ন!");
+            switchView('dashboard');
+        }
+
+        // Routine Sub-System Operations
+        function openRoutineModal() {
+            document.getElementById('routineSubject').value = "";
+            document.getElementById('routineTime').value = "";
+            document.getElementById('routineNote').value = "";
+            document.getElementById('routineModal').classList.remove('hidden');
+        }
+
+        function addRoutine() {
+            const day = document.getElementById('routineDay').value;
+            const sub = document.getElementById('routineSubject').value.trim();
+            const time = document.getElementById('routineTime').value.trim();
+            const note = document.getElementById('routineNote').value.trim();
+
+            if(!sub || !time) {
+                showToast("সব তথ্য পূরণ করুন!", "err");
+                return;
+            }
+
+            if(!appData.routine[day]) appData.routine[day] = [];
+            appData.routine[day].push({ id: Date.now(), subject: sub, time: time, note: note });
+            
+            saveStorageEngine();
+            closeModal('routineModal');
+            showToast("রুটিন ম্যাপ আপডেট হয়েছে!");
+            refreshUI();
+        }
+
+        function deleteRoutine(day, id) {
+            if(appData.routine[day]) {
+                appData.routine[day] = appData.routine[day].filter(r => r.id !== id);
+                saveStorageEngine();
+                showToast("রুটিন স্লট ডিলেট করা হয়েছে", "err");
+                refreshUI();
+            }
+        }
+
+        // Smart Notebook Model Controllers
+        function openNoteModal() {
+            document.getElementById('noteTitle').value = "";
+            document.getElementById('noteContent').value = "";
+            document.getElementById('noteModal').classList.remove('hidden');
+        }
+
+        function addNote() {
+            const title = document.getElementById('noteTitle').value.trim();
+            const content = document.getElementById('noteContent').value.trim();
+
+            if(!title || !content) {
+                showToast("শিরোনাম ও কন্টেন্ট আবশ্যক!", "err");
+                return;
+            }
+
+            appData.notes.push({ id: Date.now(), title: title, content: content, date: new Date().toLocaleDateString('bn-BD') });
+            saveStorageEngine();
+            closeModal('noteModal');
+            showToast("স্মার্ট নোট সংরক্ষিত হয়েছে!");
+            refreshUI();
+        }
+
+        function deleteNote(id) {
+            appData.notes = appData.notes.filter(n => n.id !== id);
+            saveStorageEngine();
+            showToast("নোট মুছে ফেলা হয়েছে!", "err");
+            refreshUI();
+        }
+
+        // Advanced Stacked Dynamic Charts Render Algorithms Engine (Date Bug Fixed)
+        function renderSystemCharts() {
+            const past7Days = [];
+            for (let i = 6; i >= 0; i--) {
+                const d = new Date();
+                d.setDate(d.getDate() - i);
+                past7Days.push(getStrictDate(d));
+            }
+
+            // 1. Stacked Task Charts Display Engine (Matching Colors)
+            const tContainer = document.getElementById('taskChartContainer');
+            tContainer.innerHTML = "";
+            
+            past7Days.forEach(dateStr => {
+                const dayTasks = appData.archive.filter(t => t.completedDate === dateStr);
+                const hardCount = dayTasks.filter(t => t.category === 'hard').length;
+                const normalCount = dayTasks.filter(t => t.category === 'normal').length;
+                const easyCount = dayTasks.filter(t => t.category === 'easy').length;
+                const total = hardCount + normalCount + easyCount;
+
+                // Max scale mapping calculation
+                const hardHeight = Math.min(hardCount * 12, 60);
+                const normalHeight = Math.min(normalCount * 12, 60);
+                const easyHeight = Math.min(easyCount * 12, 60);
+                
+                const splitted = dateStr.split('-');
+                const displayLabel = splitted[2] + '/' + splitted[1];
+
+                const barWrap = document.createElement('div');
+                barWrap.className = "flex flex-col items-center flex-1 group relative h-full justify-end";
+                barWrap.innerHTML = `
+                    <div class="absolute -top-7 bg-slate-900 text-white text-[9px] font-bold px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity z-10 pointer-events-none">
+                        H:${hardCount}|N:${normalCount}|E:${easyCount}
+                    </div>
+                    <div class="w-full max-w-[24px] rounded-t-md overflow-hidden flex flex-col justify-end bg-slate-100 dark:bg-charcoal-900/50 min-h-[4px]">
+                        <div class="w-full bg-red-500 smooth-transition" style="height: ${hardHeight}px" title="কठिन"></div>
+                        <div class="w-full bg-yellow-500 smooth-transition" style="height: ${normalHeight}px" title="साधारण"></div>
+                        <div class="w-full bg-green-500 smooth-transition" style="height: ${easyHeight}px" title="সহজ"></div>
+                    </div>
+                    <span class="text-[9px] font-bold text-slate-400 mt-1.5 block">${displayLabel}</span>
+                `;
+                tContainer.appendChild(barWrap);
+            });
+
+            // 2. Focus Study Duration Graph Chart Engine (Y-axis: Time, X-axis: Date)
+            const fContainer = document.getElementById('focusChartContainer');
+            fContainer.innerHTML = "";
+
+            past7Days.forEach(dateStr => {
+                const hoursLogged = appData.focusLogs[dateStr] || 0;
+                // Scale mapping max 12 hours window to 110px height max
+                const pixelHeight = Math.min((hoursLogged / 12) * 110, 110);
+                
+                const splitted = dateStr.split('-');
+                const displayLabel = splitted[2] + '/' + splitted[1];
+
+                const barWrap = document.createElement('div');
+                barWrap.className = "flex flex-col items-center flex-1 group relative h-full justify-end";
+                barWrap.innerHTML = `
+                    <div class="absolute -top-7 bg-slate-900 text-white text-[9px] font-bold px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity z-10 pointer-events-none">
+                        ${hoursLogged}h
+                    </div>
+                    <div class="w-full max-w-[18px] bg-gradient-to-t from-brand-indigo to-brand-purple rounded-t-md smooth-transition shadow-[0_0_10px_rgba(124,58,237,0.3)]" style="height: ${Math.max(pixelHeight, 3)}px"></div>
+                    <span class="text-[9px] font-bold text-slate-400 mt-1.5 block">${displayLabel}</span>
+                `;
+                fContainer.appendChild(barWrap);
+            });
+        }
+
+        // Exhaustive Detailed .TXT AI Prompt Progress Exporter Setup
+        function downloadArchiveData() {
+            if(!appData.archive || appData.archive.length === 0) {
+                showToast("ডাউনলোড করার মতো কোনো আর্কাইভ ডাটা নেই!", "err");
+                return;
+            }
+
+            const batch = (appData.profile && appData.profile.batch) ? appData.profile.batch : "N/A";
+            const name = (appData.profile && appData.profile.name) ? appData.profile.name : "Student";
+            const stream = (appData.profile && appData.profile.group) ? appData.profile.group : "General";
+
+            let txt = `========================================================================\n`;
+            txt += `🎓 APP NAME: INFINITY AURA — CORE ACADEMIC OS ARCHIVE DATA REPORT\n`;
+            txt += `========================================================================\n\n`;
+            txt += `STUDENT PROFILE SYSTEM LAYER:\n`;
+            txt += `- Name: ${name}\n`;
+            txt += `- SSC Batch Group index: ${batch}\n`;
+            txt += `- Department Branch Stream: ${stream}\n`;
+            txt += `- Export Generation Timestamp: ${new Date().toLocaleString('bn-BD')}\n\n`;
+            txt += `------------------------------------------------------------------------\n`;
+            txt += `📦 COMPLETED ACADEMIC EXHAUSTIVE PROGRESS LOGS:\n`;
+            txt += `------------------------------------------------------------------------\n`;
+
+            appData.archive.forEach((item, index) => {
+                txt += `${index + 1}. [TASK DEFINITION]: ${item.title}\n`;
+                txt += `   - Chapter/অধ্যায়: ${item.chapter}\n`;
+                txt += `   - Difficulty Index/ক্যাটাগরি: ${item.category.toUpperCase()}\n`;
+                txt += `   - Completion Date/তারিখ: ${item.completedDate}\n`;
+                txt += `   - Execution Engine Status: Completed & Verified via Local DB\n\n`;
+            });
+
+            txt += `========================================================================\n`;
+            txt += `🤖 AI ENGINE INJECTED INSIGHTS PROMPT FOR DEEP PERFORMANCE AUDIT\n`;
+            txt += `========================================================================\n`;
+            txt += `[INSTRUCTION PROMPT]: কপি করে যেকোনো শক্তিশালী এআই (যেমন- Gemini, ChatGPT) মডেলে দিন:\n\n`;
+            txt += `"তুমি একজন ওয়ার্ল্ড-ক্লাস স্টুডেন্ট মেন্টর এবং ডাটা এনালিস্ট। উপরে 'Infinity Aura' অ্যাপ থেকে এক্সপোর্ট করা আমার পড়াশোনার লাইভ রিয়েল-টাইম ডাটা দেওয়া হয়েছে। আমার নাম ${name}, আমি এসএসসি ${batch} ব্যাচের একজন ${stream} বিভাগের ছাত্র। আমার সম্পূর্ণ করা অধ্যায় ও টাস্কের তালিকা পুঙ্খানুপুঙ্খভাবে বিশ্লেষণ করে আমাকে একটি সম্পূর্ণ স্টাডি অডিট রিপোর্ট প্রদান করো। রিপোর্টে নিচের প্রশ্নের উত্তরগুলো পয়েন্ট আকারে সাজিয়ে দাও:\n`;
+            txt += `১. আমার কমপ্লিশন প্যাটার্ন ও পড়ার ধারাবাহিকতা কেমন? আমি কি কঠিন বিষয়গুলো এড়িয়ে চলছি নাকি ব্যালেন্স রাখছি?\n`;
+            txt += `২. আমার ব্যাচ এবং সম্পূর্ণ করা চ্যাপ্টারগুলোর ওপর ভিত্তি করে আমার বোর্ড পরীক্ষার ফাইনাল প্রস্তুতির লেভেল কেমন এবং কোন কোন বিষয়ের কোন কোন চ্যাপ্টারে দুর্বলতা থাকতে পারে?\n`;
+            txt += `৩. আমার পড়াশোনার গতি ও গভীরতা দ্বিগুণ করার জন্য এবং পড়া দীর্ঘস্থায়ী মনে রাখার জন্য ১৫টি স্টাডি হ্যাকসের মধ্যে কোন ৩টি টেকনিক বিশেষভাবে আমার ডাটা অনুযায়ী কার্যকর হবে এবং তা ব্যবহারের সুনির্দিষ্ট অ্যাকশন প্ল্যান কী?\n`;
+            txt += `৪. আগামী ৪ সপ্তাহের জন্য আমার একটি বুস্ট-আপ রিভিশন রুটিন ম্যাপ তৈরি করে দাও।\n`;
+            txt += `সবকিছু বাংলায় চমৎকার ও মোটিভেশনাল টোনে বিস্তারিত বিশ্লেষণ করো।"\n`;
+
+            const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${name}_InfinityAura_ArchiveReport.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("বিস্তারিত ডাটা ফাইল ডাউনলোড হয়েছে!");
+        }
+
+        // Global Synchronizer Refresh UI Engine
+        function refreshUI() {
+            if(!appData.profile) return;
+
+            // Profile view nodes setup
+            document.getElementById('dashName').innerText = appData.profile.name;
+            document.getElementById('profName').innerText = appData.profile.name;
+            document.getElementById('profBatch').innerText = appData.profile.batch;
+            document.getElementById('profGroup').innerText = appData.profile.group;
+            document.getElementById('profJoinDate').innerText = appData.profile.joinDate;
+            
+            if(appData.profile.avatar) {
+                document.getElementById('headerAvatar').src = appData.profile.avatar;
+                document.getElementById('profAvatar').src = appData.profile.avatar;
+            }
+
+            // Calculations for Focus Display Parameters
+            const todayStr = getStrictDate(new Date());
+            const todayFocusHours = appData.focusLogs[todayStr] || 0;
+            document.getElementById('dashFocusHours').innerText = todayFocusHours;
+
+            // Render Unfinished + Live Active Tasks Pools
+            const taskList = document.getElementById('taskList');
+            const unfinishedList = document.getElementById('unfinishedList');
+            
+            taskList.innerHTML = "";
+            unfinishedList.innerHTML = "";
+
+            let pendingCount = 0;
+            let unfinishedCount = 0;
+            
+            appData.tasks.forEach(t => {
+                const itemHTML = `
+                    <div class="bg-slate-50 dark:bg-charcoal-900/50 p-4 rounded-2xl flex items-center justify-between shadow-sm task-card-${t.category}">
+                        <div class="flex items-center space-x-3 max-w-[70%]">
+                            <button onclick="toggleTaskComplete(${t.id})" class="w-6 h-6 rounded-lg border-2 border-brand-purple/40 hover:bg-brand-purple/20 flex items-center justify-center text-transparent hover:text-brand-purple text-xs smooth-transition shrink-0"><i class="bi bi-check-lg"></i></button>
+                            <div class="truncate">
+                                <h4 class="font-bold text-sm text-slate-800 dark:text-slate-200 truncate">${t.title}</h4>
+                                <p class="text-xs text-slate-400 truncate">${t.chapter}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-[9px] font-bold px-2 py-0.5 rounded-full capitalize ${t.category === 'hard' ? 'bg-red-500/10 text-red-500' : t.category === 'normal' ? 'bg-yellow-500/10 text-yellow-500' : 'bg-green-500/10 text-green-500'}">${t.category}</span>
+                            <button onclick="deleteTask(${t.id}, 'tasks')" class="text-slate-400 hover:text-red-500 text-sm p-1 smooth-transition"><i class="bi bi-trash3"></i></button>
+                        </div>
+                    </div>
+                `;
+                
+                // If createdDate is not today, it goes to unfinished
+                if(t.createdDate && t.createdDate !== todayStr) {
+                    unfinishedList.insertAdjacentHTML('beforeend', itemHTML);
+                    unfinishedCount++;
+                } else {
+                    taskList.insertAdjacentHTML('beforeend', itemHTML);
+                    pendingCount++;
+                }
+            });
+
+            if(pendingCount === 0) {
+                taskList.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">আজকের সব টাস্ক সম্পন্ন হয়েছে! নতুন টাস্ক যুক্ত করুন।</p>`;
+            }
+            if(unfinishedCount === 0) {
+                unfinishedList.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">পূর্বের কোনো অসম্পূর্ণ টাস্ক নেই।</p>`;
+            }
+
+            // Render Minimal Archive Workspace Display
+            const archiveList = document.getElementById('archiveList');
+            archiveList.innerHTML = "";
+            let arcCount = 0;
+
+            appData.archive.forEach(item => {
+                const itemHTML = `
+                    <div class="bg-slate-50 dark:bg-charcoal-900/40 p-3 rounded-xl flex items-center justify-between text-xs border border-slate-100 dark:border-slate-800">
+                        <div class="flex items-center space-x-3 max-w-[80%]">
+                            <i class="bi bi-check-circle-fill text-emerald-500 shrink-0"></i>
+                            <span class="font-bold text-slate-700 dark:text-slate-300 truncate">${item.title}</span>
+                            <span class="text-[9px] text-slate-400 shrink-0">(${item.completedDate})</span>
+                        </div>
+                        <button onclick="deleteTask(${item.id}, 'archive')" class="text-slate-400 hover:text-red-500 p-1 smooth-transition"><i class="bi bi-trash"></i></button>
+                    </div>
+                `;
+                archiveList.insertAdjacentHTML('beforeend', itemHTML);
+                arcCount++;
+            });
+
+            if(arcCount === 0) {
+                archiveList.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">আর্কাইভ খাতা খালি।</p>`;
+            }
+
+            // Weekly Routine Planner Matrix Map Setup
+            const routineGrid = document.getElementById('routineGrid');
+            routineGrid.innerHTML = "";
+            const daysOrder = ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+            
+            daysOrder.forEach(day => {
+                const items = appData.routine[day] || [];
+                let cardsHTML = items.map(r => `
+                    <div class="bg-slate-100 dark:bg-charcoal-900/60 p-3 rounded-xl flex justify-between items-start border border-slate-200/50 dark:border-slate-700/30">
+                        <div>
+                            <h5 class="font-bold text-xs text-slate-800 dark:text-slate-200">${r.subject}</h5>
+                            <p class="text-[10px] text-brand-purple font-semibold mt-0.5"><i class="bi bi-clock mr-1"></i>${r.time}</p>
+                            ${r.note ? `<p class="text-[9px] text-slate-400 italic mt-0.5">${r.note}</p>` : ''}
+                        </div>
+                        <button onclick="deleteRoutine('${day}', ${r.id})" class="text-slate-400 hover:text-red-500 text-xs p-0.5"><i class="bi bi-trash"></i></button>
+                    </div>
+                `).join('');
+
+                if(items.length === 0) cardsHTML = `<p class="text-[11px] text-slate-400 text-center py-4 italic">কোনো ক্লাস বা পড়ার স্লট নেই</p>`;
+
+                const dayBlock = `
+                    <div class="bg-white dark:bg-charcoal-800 border border-slate-200 dark:border-slate-700 rounded-3xl p-4 shadow-sm flex flex-col">
+                        <h4 class="font-black text-sm text-slate-800 dark:text-white border-b border-slate-100 dark:border-slate-700 pb-2 mb-3 flex justify-between items-center">
+                            <span>${day === 'Saturday' ? 'শনিবার' : day === 'Sunday' ? 'রবিবার' : day === 'Monday' ? 'সোমবার' : day === 'Tuesday' ? 'মঙ্গলবার' : day === 'Wednesday' ? 'বুধবার' : day === 'Thursday' ? 'বৃহস্পতিবার' : 'শুক্রবার'}</span>
+                            <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">${day.substring(0,3)}</span>
+                        </h4>
+                        <div class="space-y-2.5 flex-1">${cardsHTML}</div>
+                    </div>
+                `;
+                routineGrid.insertAdjacentHTML('beforeend', dayBlock);
+            });
+
+            // Smart Notebook Layout Grid Compilation
+            const notesGrid = document.getElementById('notesGrid');
+            notesGrid.innerHTML = "";
+            let notesCount = 0;
+
+            appData.notes.forEach(n => {
+                const nHTML = `
+                    <div class="bg-white dark:bg-charcoal-800 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 hover:shadow-md smooth-transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-bold text-sm text-slate-800 dark:text-white truncate pr-2">${n.title}</h3>
+                                <button onclick="deleteNote(${n.id})" class="text-slate-400 hover:text-red-500 text-xs p-1"><i class="bi bi-trash3"></i></button>
+                            </div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 whitespace-pre-wrap leading-relaxed">${n.content}</p>
+                        </div>
+                        <div class="text-[10px] text-slate-400 font-medium pt-3 mt-3 border-t border-slate-100 dark:border-slate-700/50">
+                            <i class="bi bi-calendar-event mr-1 text-brand-purple"></i>${n.date}
+                        </div>
+                    </div>
+                `;
+                notesGrid.insertAdjacentHTML('beforeend', nHTML);
+                notesCount++;
+            });
+
+            if(notesCount === 0) {
+                notesGrid.innerHTML = `<div class="col-span-full text-center p-8 text-slate-400 text-xs italic">নোটবুক খালি। প্রয়োজনীয় তথ্য যোগ করুন।</div>`;
+            }
+
+            // Update Counter Text Fields Mappings
+            document.getElementById('profCompTasksCount').innerText = arcCount;
+            document.getElementById('profNotesCount').innerText = notesCount;
+
+            // Calculate Dynamic Score Engine Matrix Parameters
+            let score = 0;
+            if(arcCount > 0) score += Math.min(arcCount * 0.8, 4.0);
+            if(todayFocusHours > 0) score += Math.min(todayFocusHours * 1.2, 4.0);
+            if(notesCount > 0) score += Math.min(notesCount * 0.4, 2.0);
+            score = parseFloat(score.toFixed(1));
+
+            document.getElementById('studyScore').innerText = score;
+            const badgeEl = document.getElementById('studyBadge');
+            
+            if(score >= 8.5) { badgeEl.innerText = "Elite Super Student ⚡"; badgeEl.className = "mt-4 font-bold text-xs bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 inline-block px-5 py-1.5 rounded-full"; }
+            else if(score >= 5.0) { badgeEl.innerText = "Consistent Academic Ranger 🎯"; badgeEl.className = "mt-4 font-bold text-xs bg-brand-purple/10 border border-brand-purple/30 text-brand-purple inline-block px-5 py-1.5 rounded-full"; }
+            else { badgeEl.innerText = "Need Focus Speedup 📈"; badgeEl.className = "mt-4 font-bold text-xs bg-yellow-500/10 border border-yellow-500/30 text-yellow-500 inline-block px-5 py-1.5 rounded-full"; }
+
+            renderSystemCharts();
+            updateExamCountdown();
+        }
+
+        // Custom Notification Toast Alerts Window Setup
+        function showToast(msg, type='success') {
+            const t = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            document.getElementById('toastIcon').innerHTML = type === 'err' ? `<i class="bi bi-x-circle-fill text-red-500 text-base"></i>` : `<i class="bi bi-check-circle-fill text-emerald-500 text-base"></i>`;
+            
+            t.classList.remove('opacity-0', 'translate-y-[-150%]');
+            setTimeout(() => t.classList.add('opacity-0', 'translate-y-[-150%]'), 2500);
+        }
+
+        // Global Layout Theme Alternator Layer Engine
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            localStorage.setItem('inf_aura_theme', isDark ? 'dark' : 'light');
+            document.getElementById('themeIcon').className = isDark ? "bi bi-sun-fill text-yellow-400 text-lg" : "bi bi-moon-stars-fill text-lg";
+        }
+
+        // Permanent System Storage Deep Clear Command
+        function confirmReset() {
+            if(confirm("সতর্কতা: আপনার অ্যাকাউন্ট, রুটিন, ও আর্কাইভ ডাটা চিরতরে মুছে যাবে। আপনি কি নিশ্চিত?")) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+
+        // Immediate Native Dark Theme Initialization Invoker Layer
+        (function() {
+            const savedTheme = localStorage.getItem('inf_aura_theme');
+            if(savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+                window.addEventListener('DOMContentLoaded', () => {
+                    document.getElementById('themeIcon').className = "bi bi-moon-stars-fill text-lg";
+                });
+            } else {
+                document.documentElement.classList.add('dark');
+                window.addEventListener('DOMContentLoaded', () => {
+                    document.getElementById('themeIcon').className = "bi bi-sun-fill text-yellow-400 text-lg";
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
